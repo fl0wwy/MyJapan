@@ -1,0 +1,721 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+
+
+@keyframes navHover{
+  from{
+    color: var(--text-main);
+  }
+  to{
+    color: var(--color-primary);
+  }
+}
+
+@keyframes headerButtonHover{
+  from{
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--bg-main);
+  }
+  to{
+    background-color: var(--color-primary);
+    color: var(--bg-main);
+    border-color: var(--bg-main);
+  }
+}
+
+@keyframes popUpHover{
+  from{
+    color: var(--color-primary);
+  }
+  to{
+    color: var(--color-primary-hover);
+  }
+}
+
+:root {
+  --color-primary: #D4001E;
+  --color-primary-hover: #fa5266;
+
+  --bg-main: #FAFAFA;
+  --bg-surface1: #FFFFFF;
+  --bg-surface2: #F2F2F2;
+  --bg-surface3: #E8E8E8;
+  --bg-muted: #FFFFFF80;
+  --super-mute: #fafafaee;
+
+  --image-scoller: #0a0a0ae5;
+
+  --text-main: #1A1A1A;
+  --text-muted: #4A4A4A;
+  --text-placeholder: #8B8B8B;
+  --text-on-primary: #FFFFFF;
+
+  --border-subtle: #D5D5D5;
+  --border-strong: #B9B9B9;
+
+  --accent-gold: #C09245;
+  --accent-pink: #E8A6BE;
+  --accent-blue: #6AAEDB;
+
+  --font-heading: "Inter", sans-serif;
+  --font-body: "Noto Sans JP", sans-serif;
+
+  --nav-height: 8vh;
+}
+
+.dark {
+  --color-primary: #E60026;
+  --color-primary-hover: #fa5266;
+
+  --bg-main: #0A0A0A;
+  --bg-surface1: #141414;
+  --bg-surface2: #1C1C1C;
+  --bg-surface3: #242424;
+  --bg-muted: #14141480;
+  --super-mute: #0a0a0ae5;
+
+  --text-main: #EDEDED;
+  --text-muted: #BEBEBE;
+  --text-placeholder: #7B7B7B;
+  --text-on-primary: #FFFFFF;
+
+  --border-subtle: #2A2A2A;
+  --border-strong: #3A3A3A;
+
+  --accent-gold: #D4A857;
+  --accent-pink: #E8B4C8;
+  --accent-blue: #3A7CA5;
+}
+
+/* General look */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px; /* for horizontal ones */
+}
+
+/* Track (background) */
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+  border-radius: 10px;
+}
+
+/* Handle (the draggable thumb) */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-primary-hover), var(--color-primary));
+  border-radius: 10px;
+}
+
+/* Hover effect */
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-primary), var(--color-primary-hover));
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+body, html {
+  font-family: var(--font-body);
+  font-weight: 400;
+  
+  background-color: var(--bg-main);
+  background-image: url("./assets/Japanese_Pattern_8_Monochrome.jpg");
+  background-size: contain;
+  background-repeat: repeat;
+  background-position: center;
+  background-blend-mode: overlay;
+  
+  color: var(--text-main);
+  font-size: 1rem;
+  margin: 0;
+  scrollbar-width: thin;                          /* "auto" | "thin" | "none" */
+  scrollbar-color: var(--color-primary) transparent;          /* thumb track */
+}
+
+nav{
+  width: 100%;
+  background-color: var(--bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  font-size: 2rem;
+  position: fixed;
+  z-index: 1000;
+  height: var(--nav-height);
+  
+}
+
+nav *{
+  padding: 10px;
+}
+
+nav a{
+  color: var(--text-main);
+}
+
+nav button{
+  background-color: transparent;
+  outline: none;
+  border: none;
+  color: var(--text-main);
+  font-size: 2rem;
+  padding: 0;
+  
+}
+
+nav button:hover, nav a:hover{
+  cursor: pointer;
+  animation-name: navHover;
+  animation-duration: 250ms;
+  animation-timing-function: smooth;
+  animation-fill-mode: forwards;
+}
+
+nav div{
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+nav div *{
+  padding: 10px;
+  font-size: 1rem;
+}
+
+header h1 span{
+  color: var(--color-primary);
+}
+
+header h1{
+  margin-bottom: 0;
+  font-size: 4rem;
+}
+
+header{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  letter-spacing: 0.2rem;
+  height: 100vh;
+  text-align: center;
+}
+
+header h3{
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-top: 0;
+}
+
+header p{
+  max-width: 80%;
+}
+
+header h3 span{
+  color: var(--color-primary);
+}
+
+.headerButtons{
+  margin-top: 100px;
+}
+
+.headerButtons button{
+  background-color: transparent;
+  outline: none;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  padding: 10px;
+  font-size: 2rem;
+  margin: 10px;
+  border-radius: 10px;
+  display: inline-block;
+  
+}
+
+.headerButtons button p{
+  font-size: 1rem;
+  letter-spacing: 0.2rem;
+}
+
+header button:hover{
+  cursor: pointer;
+  animation-name: headerButtonHover;
+  animation-duration: 250ms;
+  animation-fill-mode: forwards;
+  animation-timing-function: smooth;
+}
+
+#map{
+  height: calc(100vh - var(--nav-height));
+}
+
+.timeline{
+  display: block;   /* or convert inline elements like images to block */
+  margin-left: auto;
+  margin-right: auto;
+  width: 85%;       /* Must have a width less than 100% */
+  height: 10%;
+  border: 1px solid var(--color-primary);
+  border-bottom: none;
+  border-radius: 10px;
+  margin-top: 10px;
+
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background-color: var(--bg-surface2);
+  overflow-y: auto;
+}
+
+.dates{
+  width: 95%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.dates *{
+  margin: 2px;
+  width: max-content;
+  font-size: 1rem;
+  padding: 0 10px 0 10px;
+}
+
+.dates *:hover{
+  color: var(--color-primary-hover);
+  cursor: pointer;
+}
+
+.mapContainer{
+  margin: 0 5vw 0 5vw;
+  border: 1px solid var(--color-primary);
+}
+
+.leaflet-control-container{
+  display: block;
+  height: 80vh;
+  max-width: 50vw;
+  border-radius: 10px;
+}
+
+.popup-content{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 1rem;
+}
+
+.popup-content h1{
+  color: var(--color-primary);
+  letter-spacing: 0.2rem;
+  font-weight: bold;
+  font-size: 2rem;
+}
+
+.spacer{
+  height: 1px;
+  width: 100%;
+  background-color: var(--text-muted);
+  border-radius: 10px;
+}
+
+.popup-content ul{
+  padding: 0;
+}
+
+.popup-content button{
+  background-color: var(--color-primary);
+  font-family: inherit;
+  letter-spacing: 0.2rem;
+  color: var(--text-main);
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  padding: 5px;
+  font-size: 1rem;
+  margin-top: 10px;
+}
+
+.popup-content button:hover{
+  background-color: var(--color-primary-hover);
+  cursor: pointer;
+}
+
+.tori:hover, .leaflet-popup-close-button *:hover, .closeContainer *:hover{
+  cursor: pointer;
+  animation-name: popUpHover;
+  animation-fill-mode: forwards;
+  animation-duration: 250ms;
+  animation-timing-function: smooth;
+}
+
+.leaflet-popup-content-wrapper{
+  background-color: var(--bg-muted);
+  color: var(--text-main);
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.leaflet-control-attribution, .leaflet-bottom {
+  z-index: 400 !important;
+}
+
+.leaflet-popup-tip{
+  background-color: var(--color-primary);
+}
+
+.leaflet-popup-close-button, .closeContainer *{
+  margin-right: 20px; 
+}
+
+.leaflet-popup-close-button *, .closeContainer *{
+  color: var(--color-primary);
+  padding: 10px;
+  font-size: 1.2rem;
+}
+
+#gallery{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+section h1{
+  font-size: 3rem;
+  color: var(--color-primary);
+  letter-spacing: 0.2rem;
+}
+
+.cityCardContainer{
+  display: flex;
+  max-width: 100vw;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.cityCard{
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1 / 1;
+  width: 30vw;
+  padding: 10px;
+  margin: 10px;
+  background-color: var(--bg-surface3);
+  border-bottom: 3px solid var(--color-primary);
+  border-radius: 10px;
+
+  background-position: center;
+  background-size: cover;
+  cursor: pointer;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+
+}
+
+/* Red tint overlay (always present, but transparent until hover) */
+.cityCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  
+  background: rgba(230, 0, 60, 0);     /* transparent by default */
+  transition: background .25s ease;
+  pointer-events: none;                /* do not block clicks */
+  border-radius: 10px;
+}
+
+/* Hover state */
+.cityCard:hover {
+  transform: translateY(-4px);
+  cursor: pointer;
+}
+
+.imageContainer:hover{
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+.cityCard:hover::after{
+  background: rgba(209, 209, 209, 0.35);
+  border-radius: 10px;  /* overlay tint for images OR solid bg */
+}
+.cityCard h3{
+  color: var(--text-main);
+  font-size: 1.5rem;
+  letter-spacing: 0.2rem;
+  text-shadow: #0A0A0A;
+  background-color: var(--bg-muted);
+  width: max-content;
+  max-width: 90%;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.cityCardOpen{
+  position: fixed;
+  display: none;
+
+  top: var(--nav-height);   /* push below navbar */
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  margin: auto;             /* centers vertically + horizontally */
+  width: 80vw;
+  height: calc(95vh - var(--nav-height));
+
+  background-color: var(--super-mute);
+  z-index: 998;
+
+  border-radius: 10px;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid var(--color-primary);
+}
+
+.closeContainer{
+  height: min-content;
+  width: 100%;
+  text-align: right;
+}
+
+.cityCardOpen h3{
+  font-size: 2rem;
+  letter-spacing: 0.2rem;
+  text-align: center;
+}
+
+.imagesContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  overflow-y: auto;
+}
+
+.imageContainer {
+  margin: 10px;
+  width: 15%;
+  border-radius: 10px;
+  position: relative;
+  
+  transition: transform .25s ease;
+}
+
+.playButton{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Adjusts for the child's own size */
+  color: var(--color-primary);
+  font-size: 2rem;
+}
+
+.playButton:hover{
+  color: var(--color-primary-hover);
+  cursor: pointer;
+}
+
+.imageContainer img, .imageContainer video{
+  border-radius: 10px;
+  max-width: 100%;
+  
+
+}
+
+.imageScroller{
+  position: fixed;
+  display: none;
+
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  margin: auto;
+
+  height: min(calc(95vh - var(--nav-height)), 900px);
+  width: 90%;
+
+  background-color: var(--image-scoller);
+  z-index: 999;
+
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-primary);
+}
+
+.imageScroller img,
+.imageScroller video {
+  display: block;      /* avoid inline baseline layout quirks */
+  width: auto;
+  height: auto;
+
+  max-width: 100%;
+  max-height: 95%;
+
+  object-fit: contain;
+}
+
+.imageScroller .closeContainer{
+  position: fixed;
+  top: 11%;
+  right: 5%;
+}
+
+.imageScroller .arrow{
+  position: fixed;
+  top: 50%;
+  font-size: 3rem;
+  color: #77777788;
+}
+
+.imageScroller .arrow:hover{
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.ElaborationContainer{
+  position: absolute;
+  left: 50;
+  bottom: 0;
+
+  width: 100%;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75),
+    rgba(0, 0, 0, 0.25),
+    transparent
+  );
+
+  
+  max-height: 25%;
+  overflow-y: auto;
+  border-radius: 10px;
+}
+
+.ElaborationContainer p{
+  text-align: center;
+  max-width: 90%;
+  padding: 10px;
+  overflow-wrap: break-word;
+  color: white;
+}
+
+img, video, .arrow{
+    user-select: none;
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none;     /* old IE */
+}
+
+#about{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--color-primary);
+  color: #0d0d0d;
+  font-size: 1.5rem;
+}
+
+#about h1{
+  color: #0d0d0d;
+  text-align: center;
+}
+
+
+.aboutElaboration{
+  padding: 20px;
+  letter-spacing: 0.2rem;
+  line-height: 3rem;
+  padding-bottom: 0;
+}
+
+footer {
+  background-color: var(--color-primary);
+  text-align: center;
+  color: #0d0d0d;
+  font-size: 0.85rem;
+}
+
+/* Extra small phones (optional, but nice) */
+@media (max-width: 480px) {
+  nav *{
+    font-size: 2rem;
+  }
+
+  nav div *{
+    font-size: 1rem;
+  }
+
+  .cityCard h3{
+    font-size: 0.4rem;
+  }
+
+  nav{
+    justify-content: center;
+  }
+
+  .imageContainer{
+    width: 30vw;
+  }
+
+  #left{
+    left: 0;
+  }
+
+  #right{
+    right: 0;
+  }
+  
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  #left{
+    left: 0;
+  }
+
+  #right{
+    right: 0;
+  }
+}
+
+/* Tablets / small laptops */
+@media (max-width: 1080px) {
+
+  .imageContainer{
+    width: 30vw;
+  }
+
+  #left{
+    left: 5%;
+  }
+
+  #right{
+    right: 5%;
+  }
+
+}
+
+/* Large screens (optional fine-tuning) */
+@media (min-width: 1440px) {
+  #left{
+    left: 10%;
+  }
+
+  #right{
+    right: 10%;
+  }
+}
