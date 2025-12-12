@@ -141,6 +141,7 @@ nav{
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
   font-size: 2rem;
   position: fixed;
+  top: 0;
   z-index: 1000;
   height: var(--nav-height);
   
@@ -689,6 +690,18 @@ footer {
   #right{
     right: 0;
   }
+}
+
+@media (orientation: landscape) and (max-width: 950px){
+  body{
+    padding-top: calc(var(--nav-height) * 2);
+  }
+
+  .timeline{
+    margin-top: 20vh;
+    height: 20vh;
+  }
+
 }
 
 /* Tablets / small laptops */
