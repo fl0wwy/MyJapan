@@ -120,7 +120,6 @@ body, html {
   font-weight: 400;
   
   background-color: var(--bg-main);
-  background-image: url("./assets/Japanese_Pattern_8_Monochrome.jpg");
   background-size: contain;
   background-repeat: repeat;
   background-position: center;
