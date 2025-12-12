@@ -29,3 +29,6 @@ MyJapan/src/assets/Japanese_Pattern_8_Monochrome.jpg
 
 #env
 env
+
+# host
+.wrangler
