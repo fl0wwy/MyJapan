@@ -16,10 +16,7 @@ JSON_PATH = os.path.join(BASE_DIR, "..", "data", "photoStories.json")
 def sort_by_date():
     for f in FOLDERS:
         images = os.listdir(f)
-        for i in images:
-            if "cover" in i:
-                continue
-            
+        for i in images:            
             path = os.path.join(f, i)
             with open(path, 'rb') as file:
                 try:
@@ -28,21 +25,29 @@ def sort_by_date():
                 except Exception:
                     continue    
 
-            signature = path[-5:] if path[-5] == '.' else path[-4:]  
+            file_extension = path[-5:] if path[-5] == '.' else path[-4:]  
             strp = datetime.strptime(date, STRP)
             time_string = datetime.strftime(strp, TIME_STRING)
+            city = os.path.normpath(f).split(os.sep)[-1]
+            is_cover = "cover" in i.lower()
+
+            parts = [time_string, city]
+            if is_cover:
+                parts.append("cover")
             
-            print(time_string)
-            print(signature)
+            print(parts)
             print(i, date)
+
+            new_name = "__".join(parts) + file_extension
             
             try:
-                os.rename(path, os.path.join(f, f'{time_string}{signature}'))
-                print(f'Renamed "{i}" to "{time_string}{signature}"')
+                os.rename(path, os.path.join(f, new_name))
+                print(f'Renamed "{i}" to "{os.path.join(f, new_name)}"')
             except OSError as e:
                 print(f"Error naming file {e}")    
             
             print("\n")
+          
 
 def create_json_elaboration():
     data = {}
@@ -58,7 +63,7 @@ def create_json_elaboration():
                 continue
 
             try:
-                time = datetime.strptime(name, TIME_STRING)
+                time = datetime.strptime(name.split("__")[0], TIME_STRING)
             except ValueError:
                 continue
 
@@ -69,3 +74,4 @@ def create_json_elaboration():
 
     with open(JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4, ensure_ascii=False)
+  

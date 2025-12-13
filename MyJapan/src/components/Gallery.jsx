@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { cityStops } from '../data/cityStops'
 import { IoCloseOutline } from "react-icons/io5";
 import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
-import photoStories from '../data/photoStories.json' with { type: 'json' };
+import photoStories from '../data/photoStories.json';
 import { FaPlay } from "react-icons/fa";
 
 const images = import.meta.glob("../assets/*/*.{jpeg,jpg,png,mov,JPEG,MP4}", { eager: true })
@@ -102,20 +102,52 @@ function scrollImage(cardId, paths, jump=1) {
     return media.src
 }
 
+function unhashViteFilename(urlOrPath) {
+    // removing vite hashing to retrieve data (always starts with "-")
+    const clean = (urlOrPath ?? "")
+    .split("?")[0]
+    .split("#")[0];
+
+    const base = clean.split("/").pop() ?? "";
+
+    const dot = base.lastIndexOf(".");
+    if (dot === -1) return base;
+
+    const name = base.slice(0, dot);
+    const ext = base.slice(dot);
+
+    const tail = name.split("__").at(-1);
+
+    const dashInTail = tail.indexOf("-");
+    if (dashInTail === -1) {
+    return base; // no hash
+    }
+
+    // index of start of tail in full name
+    const tailStart = name.lastIndexOf(tail);
+
+    // absolute index of dash in full name
+    const dashIndex = tailStart + dashInTail;
+
+    return name.slice(0, dashIndex) + ext;
+}
+
 function Gallery() {
     const [currentElaboration, setCurrentElaboration] = useState("")
 
-    const handleElaborationChange = (img) => {
-        const folder = img.split("/").at(-2);
-        const file = img.split("/").at(-1);
+    const handleElaborationChange = (imgUrl) => {
+        const filename = unhashViteFilename(imgUrl);
 
-        const entry = photoStories?.[folder]?.[file];
+        // filename = "2025-09-16_09-50-58__kumamoto__cover.JPEG"
+        let city = filename.split("__")[1];
+        city = city.split(".")[0] ?? city
 
-        const story = entry?.story ?? "";
-        const date = entry?.date ?? "";
+        const entry = photoStories?.[city]?.[filename];
 
-        setCurrentElaboration(`${story}\n${date}`.trim());
-    }
+        setCurrentElaboration(
+            `${entry?.story ?? ""}\n${entry?.date ?? ""}`.trim()
+        );
+    };
 
   return (
     <section id='gallery'>
