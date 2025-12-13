@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { cityStops } from '../data/cityStops'
 import { IoCloseOutline } from "react-icons/io5";
 import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
-import { photoElaborations } from '../data/photoElaborations';
+import photoStories from '../data/photoStories.json' with { type: 'json' };
 import { FaPlay } from "react-icons/fa";
 
 const images = import.meta.glob("../assets/*/*.{jpeg,jpg,png,mov,JPEG,MP4}", { eager: true })
@@ -107,11 +107,14 @@ function Gallery() {
 
     const handleElaborationChange = (img) => {
         const folder = img.split("/").at(-2);
-        const path = img.split("/").at(-1);
+        const file = img.split("/").at(-1);
 
-        const text = photoElaborations[folder]?.[path] ?? "";
+        const entry = photoStories?.[folder]?.[file];
 
-        setCurrentElaboration(text)
+        const story = entry?.story ?? "";
+        const date = entry?.date ?? "";
+
+        setCurrentElaboration(`${story}\n${date}`.trim());
     }
 
   return (

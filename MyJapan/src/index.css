@@ -599,8 +599,8 @@ section h1{
 
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.75),
-    rgba(0, 0, 0, 0.25),
+    rgba(0, 0, 0, 0.90),
+    rgba(0, 0, 0, 0.70),
     transparent
   );
 
@@ -612,7 +612,7 @@ section h1{
 
 .ElaborationContainer p{
   text-align: center;
-  max-width: 90%;
+  max-width: 50%;
   padding: 10px;
   overflow-wrap: break-word;
   color: white;
@@ -725,7 +725,7 @@ footer {
 }
 
 /* Large screens (optional fine-tuning) */
-@media (min-width: 1440px) {
+@media (min-width: 1081px) {
   #left{
     left: 10%;
   }
