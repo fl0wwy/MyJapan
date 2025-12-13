@@ -23,7 +23,7 @@ function Navbar({ theme, setTheme }) {
 
   return (
     <nav>
-        <a href="https://github.com/fl0wwy" target='_blank'><VscCode /></a>
+        <a href="https://github.com/fl0wwy/MyJapan" target='_blank'><VscCode /></a>
 
         <div>
             <button onClick={() => scrollToSection(document.querySelector('header'))}>Home</button>

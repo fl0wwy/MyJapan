@@ -50,11 +50,11 @@ function Map({ theme }) {
           </div>  
           <div className="mapContainer">
               <MapContainer 
-              center={[38.2048, 138.2529]} 
-              zoom={5} 
+              center={[36.2048, 138.2529]} 
+              zoom={7} 
               minZoom={5} 
               maxZoom={15} 
-              scrollWheelZoom={false} 
+              scrollWheelZoom={true} 
               maxBounds={japanBounds} 
               maxBoundsViscosity={1.0} 
               keepInView={true} 
